@@ -18,6 +18,10 @@ if not exist "launcher\node_modules\electron\dist\electron.exe" (
     echo launcher\node_modules is missing - run: cd launcher ^&^& npm install
     exit /b 1
 )
+if not exist "backend\lawinserver\node_modules\express\package.json" (
+    echo backend\lawinserver\node_modules is missing - run: cd backend\lawinserver ^&^& npm install
+    exit /b 1
+)
 
 echo [1/4] assembling %OUT%
 if exist out\release rmdir /s /q out\release
