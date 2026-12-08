@@ -1,13 +1,36 @@
 const fs = require("fs");
 const path = require("path");
 
-// Where the game dumped its cosmetic item definitions (rarity + display asset).
-const GAME_DIR = "C:\\Users\\risa lol\\Downloads\\19.10-CL-18675304\\Fortnite 19.10\\FortniteGame\\Binaries\\Win64";
-const DUMP_FILE = path.join(GAME_DIR, "Cosmetics.txt");
-
 const ROOT = path.join(__dirname, "..", "..");
 const CONFIG_FILE = path.join(ROOT, "Config", "catalog_config.json");
 const STATE_FILE = path.join(ROOT, "Config", "shop_state.json");
+const PATHS_FILE = path.join(ROOT, "Config", "shop_paths.json");
+
+// Where the game dumped its cosmetic item definitions (type|name|rarity|art).
+// The launcher writes Config/shop_paths.json on install; FUSE_GAME_DIR overrides.
+function dumpFile() {
+    const candidates = [];
+
+    if (process.env.FUSE_GAME_DIR) {
+        candidates.push(path.join(process.env.FUSE_GAME_DIR, "FortniteGame", "Binaries", "Win64", "Cosmetics.txt"));
+    }
+
+    try {
+        const paths = JSON.parse(fs.readFileSync(PATHS_FILE, "utf8"));
+
+        if (paths.gameDir) {
+            candidates.push(path.join(paths.gameDir, "FortniteGame", "Binaries", "Win64", "Cosmetics.txt"));
+        }
+    } catch {
+        /* not configured */
+    }
+
+    for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) return candidate;
+    }
+
+    return null;
+}
 
 // How many of each type rotate into the daily shop.
 const COUNTS = {
@@ -43,7 +66,9 @@ function mulberry32(a) {
 }
 
 function parseDump() {
-    if (!fs.existsSync(DUMP_FILE)) return null;
+    const DUMP_FILE = dumpFile();
+
+    if (!DUMP_FILE) return null;
 
     const pools = {};
 

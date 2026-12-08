@@ -211,6 +211,21 @@ function installBuild(gameDir) {
 
     fs.mkdirSync(fuseDir, { recursive: true });
 
+    // The backend reads Cosmetics.txt out of the build to roll the daily shop.
+    try {
+        const backendConfig = path.resolve(__dirname, '..', '..', '..', 'backend', 'lawinserver', 'Config');
+
+        fs.mkdirSync(backendConfig, { recursive: true });
+        fs.writeFileSync(
+            path.join(backendConfig, 'shop_paths.json'),
+            JSON.stringify({ gameDir }, null, 4),
+            'utf8'
+        );
+        steps.push({ step: 'shop_paths.json', result: 'written' });
+    } catch {
+        steps.push({ step: 'shop_paths.json', result: 'failed' });
+    }
+
     // 1. our DLLs
     const sourceDlls = path.join(assetsDir(), 'dlls');
     const dllTargets = {};

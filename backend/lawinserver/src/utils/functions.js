@@ -74,7 +74,9 @@ function getItemShop() {
     const catalog = JSON.parse(JSON.stringify(require("./../../responses/catalog.json")));
     // read from disk, not require(), so the daily rotation is picked up without a restart
     const CatalogConfig = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "Config", "catalog_config.json"), "utf8"));
-    catalog.expiration = shop.nextResetIso();
+    const resetIso = shop.nextResetIso();
+
+    catalog.expiration = resetIso;
 
     try {
         for (var value in CatalogConfig) {
@@ -162,6 +164,25 @@ function getItemShop() {
             }
         }
     } catch (err) {}
+
+        // Every timer the shop UI draws comes from the entries, not the catalog
+    // header: outDate and saleExpiration were hardcoded to 9999-12-31, which is
+    // why the tile header read "2,911,736 DAYS". Pin them to the daily reset.
+    for (const storefront of catalog.storefronts || []) {
+        for (const entry of storefront.catalogEntries || []) {
+            if (entry.meta) entry.meta.outDate = resetIso;
+
+            if (Array.isArray(entry.metaInfo)) {
+                for (const info of entry.metaInfo) {
+                    if (info && info.key === "outDate") info.value = resetIso;
+                }
+            }
+
+            for (const price of entry.prices || []) {
+                price.saleExpiration = resetIso;
+            }
+        }
+    }
 
     return catalog;
 }

@@ -35,3 +35,5 @@ Thumbs.db
 tools/wix/
 installer/msi/
 installer/bin-src/*.exe
+
+backend/lawinserver/Config/shop_paths.json
