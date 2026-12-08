@@ -1,0 +1,410 @@
+{
+    "daily1": {
+        "itemGrants": [
+            "AthenaCharacter:CID_525_Athena_Commando_F_LemonLime"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_525_Athena_Commando_F_LemonLime.DA_Featured_CID_525_Athena_Commando_F_LemonLime",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_525_Athena_Commando_F_LemonLime.DA_Featured_CID_525_Athena_Commando_F_LemonLime",
+        "price": 1200
+    },
+    "daily2": {
+        "itemGrants": [
+            "AthenaCharacter:CID_848_Athena_Commando_F_DarkNinjaPurple"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_848_Athena_Commando_F_DarkNinjaPurple.DA_Featured_CID_848_Athena_Commando_F_DarkNinjaPurple",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_848_Athena_Commando_F_DarkNinjaPurple.DA_Featured_CID_848_Athena_Commando_F_DarkNinjaPurple",
+        "price": 1500
+    },
+    "daily3": {
+        "itemGrants": [
+            "AthenaCharacter:CID_944_Athena_Commando_F_Football20_C_FO6IY"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_944_Athena_Commando_F_Football20_C_FO6IY.DA_Featured_CID_944_Athena_Commando_F_Football20_C_FO6IY",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_944_Athena_Commando_F_Football20_C_FO6IY.DA_Featured_CID_944_Athena_Commando_F_Football20_C_FO6IY",
+        "price": 1500
+    },
+    "daily4": {
+        "itemGrants": [
+            "AthenaCharacter:CID_631_Athena_Commando_M_GalileoKayak_VXLDB"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_631_Athena_Commando_M_GalileoKayak_YARBL.DA_Featured_CID_631_Athena_Commando_M_GalileoKayak_YARBL",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_631_Athena_Commando_M_GalileoKayak_YARBL.DA_Featured_CID_631_Athena_Commando_M_GalileoKayak_YARBL",
+        "price": 1500
+    },
+    "daily5": {
+        "itemGrants": [
+            "AthenaCharacter:CID_594_Athena_Commando_F_SoccerZombieB"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_594_Athena_Commando_F_SoccerZombieB.DA_Featured_CID_594_Athena_Commando_F_SoccerZombieB",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_594_Athena_Commando_F_SoccerZombieB.DA_Featured_CID_594_Athena_Commando_F_SoccerZombieB",
+        "price": 1200
+    },
+    "daily6": {
+        "itemGrants": [
+            "AthenaCharacter:CID_761_Athena_Commando_M_CycloneSpace"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_761_Athena_Commando_M_CycloneSpace.DA_Featured_CID_761_Athena_Commando_M_CycloneSpace",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_761_Athena_Commando_M_CycloneSpace.DA_Featured_CID_761_Athena_Commando_M_CycloneSpace",
+        "price": 1500
+    },
+    "daily7": {
+        "itemGrants": [
+            "AthenaCharacter:CID_262_Athena_Commando_M_MadCommander"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_262_Athena_Commando_M_MadCommander.DA_Featured_CID_262_Athena_Commando_M_MadCommander",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_262_Athena_Commando_M_MadCommander.DA_Featured_CID_262_Athena_Commando_M_MadCommander",
+        "price": 1200
+    },
+    "daily8": {
+        "itemGrants": [
+            "AthenaCharacter:CID_900_Athena_Commando_M_Famine"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_900_Athena_Commando_M_Famine.DA_Featured_CID_900_Athena_Commando_M_Famine",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_900_Athena_Commando_M_Famine.DA_Featured_CID_900_Athena_Commando_M_Famine",
+        "price": 1200
+    },
+    "daily9": {
+        "itemGrants": [
+            "AthenaCharacter:CID_519_Athena_Commando_M_RaptorBlackOps"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_519_Athena_Commando_M_RaptorBlackOps.DA_Featured_CID_519_Athena_Commando_M_RaptorBlackOps",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_519_Athena_Commando_M_RaptorBlackOps.DA_Featured_CID_519_Athena_Commando_M_RaptorBlackOps",
+        "price": 1500
+    },
+    "daily10": {
+        "itemGrants": [
+            "AthenaCharacter:CID_775_Athena_Commando_F_StreetRacerCobraGold"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_775_Athena_Commando_F_StreetRacerCobraGold.DA_Featured_CID_775_Athena_Commando_F_StreetRacerCobraGold",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_775_Athena_Commando_F_StreetRacerCobraGold.DA_Featured_CID_775_Athena_Commando_F_StreetRacerCobraGold",
+        "price": 1200
+    },
+    "daily11": {
+        "itemGrants": [
+            "AthenaCharacter:CID_573_Athena_Commando_M_Haunt"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_573_Athena_Commando_M_Haunt.DA_Featured_CID_573_Athena_Commando_M_Haunt",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_573_Athena_Commando_M_Haunt.DA_Featured_CID_573_Athena_Commando_M_Haunt",
+        "price": 2000
+    },
+    "daily12": {
+        "itemGrants": [
+            "AthenaCharacter:CID_414_Athena_Commando_F_MilitaryFashion"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_414_Athena_Commando_F_MilitaryFashion.DA_Featured_CID_414_Athena_Commando_F_MilitaryFashion",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_414_Athena_Commando_F_MilitaryFashion.DA_Featured_CID_414_Athena_Commando_F_MilitaryFashion",
+        "price": 800
+    },
+    "daily13": {
+        "itemGrants": [
+            "AthenaCharacter:CID_621_Athena_Commando_M_BoneSnake"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_621_Athena_Commando_M_BoneSnake.DA_Featured_CID_621_Athena_Commando_M_BoneSnake",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_621_Athena_Commando_M_BoneSnake.DA_Featured_CID_621_Athena_Commando_M_BoneSnake",
+        "price": 1500
+    },
+    "daily14": {
+        "itemGrants": [
+            "AthenaCharacter:CID_901_Athena_Commando_F_PumpkinSpice"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_901_Athena_Commando_F_PumpkinSpice.DA_Featured_CID_901_Athena_Commando_F_PumpkinSpice",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_901_Athena_Commando_F_PumpkinSpice.DA_Featured_CID_901_Athena_Commando_F_PumpkinSpice",
+        "price": 1200
+    },
+    "daily15": {
+        "itemGrants": [
+            "AthenaCharacter:CID_504_Athena_Commando_M_Lopex"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_504_Athena_Commando_M_Lopex.DA_Featured_CID_504_Athena_Commando_M_Lopex",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_504_Athena_Commando_M_Lopex.DA_Featured_CID_504_Athena_Commando_M_Lopex",
+        "price": 1200
+    },
+    "daily16": {
+        "itemGrants": [
+            "AthenaCharacter:CID_715_Athena_Commando_F_TwinDark"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_715_Athena_Commando_F_TwinDark.DA_Featured_CID_715_Athena_Commando_F_TwinDark",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_715_Athena_Commando_F_TwinDark.DA_Featured_CID_715_Athena_Commando_F_TwinDark",
+        "price": 1200
+    },
+    "daily17": {
+        "itemGrants": [
+            "AthenaCharacter:CID_871_Athena_Commando_F_StreetFashionGarnet"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_871_Athena_Commando_F_StreetFashionGarnet.DA_Featured_CID_871_Athena_Commando_F_StreetFashionGarnet",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_871_Athena_Commando_F_StreetFashionGarnet.DA_Featured_CID_871_Athena_Commando_F_StreetFashionGarnet",
+        "price": 800
+    },
+    "daily18": {
+        "itemGrants": [
+            "AthenaCharacter:CID_627_Athena_Commando_F_SnufflesLeader"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_627_Athena_Commando_F_SnufflesLeader.DA_Featured_CID_627_Athena_Commando_F_SnufflesLeader",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_627_Athena_Commando_F_SnufflesLeader.DA_Featured_CID_627_Athena_Commando_F_SnufflesLeader",
+        "price": 1200
+    },
+    "daily19": {
+        "itemGrants": [
+            "AthenaCharacter:CID_949_Athena_Commando_M_Football20Referee_C_SMMEY"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_949_Athena_Commando_M_Football20Referee_C_SMMEY.DA_Featured_CID_949_Athena_Commando_M_Football20Referee_C_SMMEY",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_949_Athena_Commando_M_Football20Referee_C_SMMEY.DA_Featured_CID_949_Athena_Commando_M_Football20Referee_C_SMMEY",
+        "price": 800
+    },
+    "daily20": {
+        "itemGrants": [
+            "AthenaCharacter:CID_673_Athena_Commando_F_ArcticCamo_Slate"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_673_Athena_Commando_F_ArcticCamoSlate.DA_Featured_CID_673_Athena_Commando_F_ArcticCamoSlate",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_673_Athena_Commando_F_ArcticCamoSlate.DA_Featured_CID_673_Athena_Commando_F_ArcticCamoSlate",
+        "price": 800
+    },
+    "daily21": {
+        "itemGrants": [
+            "AthenaCharacter:CID_700_Athena_Commando_M_Candy"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_700_Athena_Commando_M_Candy.DA_Featured_CID_700_Athena_Commando_M_Candy",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_700_Athena_Commando_M_Candy.DA_Featured_CID_700_Athena_Commando_M_Candy",
+        "price": 1500
+    },
+    "daily22": {
+        "itemGrants": [
+            "AthenaCharacter:CID_804_Athena_Commando_M_SharkSuit"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_804_Athena_Commando_M_SharkSuit.DA_Featured_CID_804_Athena_Commando_M_SharkSuit",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_804_Athena_Commando_M_SharkSuit.DA_Featured_CID_804_Athena_Commando_M_SharkSuit",
+        "price": 1200
+    },
+    "daily23": {
+        "itemGrants": [
+            "AthenaCharacter:CID_458_Athena_Commando_M_TechMage"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_458_Athena_Commando_M_TechMage.DA_Featured_CID_458_Athena_Commando_M_TechMage",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_458_Athena_Commando_M_TechMage.DA_Featured_CID_458_Athena_Commando_M_TechMage",
+        "price": 1200
+    },
+    "daily24": {
+        "itemGrants": [
+            "AthenaCharacter:CID_596_Athena_Commando_F_SoccerZombieD"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_596_Athena_Commando_F_SoccerZombieD.DA_Featured_CID_596_Athena_Commando_F_SoccerZombieD",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_CID_596_Athena_Commando_F_SoccerZombieD.DA_Featured_CID_596_Athena_Commando_F_SoccerZombieD",
+        "price": 1200
+    },
+    "daily25": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_216_DemonHunter1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_216_DemonHunter1H.DA_Featured_Pickaxe_ID_216_DemonHunter1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_216_DemonHunter1H.DA_Featured_Pickaxe_ID_216_DemonHunter1H",
+        "price": 800
+    },
+    "daily26": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_238_Bubblegum"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_238_Bubblegum.DA_Featured_Pickaxe_ID_238_Bubblegum",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_238_Bubblegum.DA_Featured_Pickaxe_ID_238_Bubblegum",
+        "price": 800
+    },
+    "daily27": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_468_KevinCoutureMale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_468_KevinCoutureMale.DA_Featured_Pickaxe_ID_468_KevinCoutureMale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_468_KevinCoutureMale.DA_Featured_Pickaxe_ID_468_KevinCoutureMale",
+        "price": 1200
+    },
+    "daily28": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_366_SpyMale1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_366_SpyMale1H.DA_Featured_Pickaxe_ID_366_SpyMale1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_366_SpyMale1H.DA_Featured_Pickaxe_ID_366_SpyMale1H",
+        "price": 800
+    },
+    "daily29": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_356_CandyMale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_356_CandyMale.DA_Featured_Pickaxe_ID_356_CandyMale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_356_CandyMale.DA_Featured_Pickaxe_ID_356_CandyMale",
+        "price": 800
+    },
+    "daily30": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_488_PumpkinSpice1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_488_PumpkinSpice1H.DA_Featured_Pickaxe_ID_488_PumpkinSpice1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_488_PumpkinSpice1H.DA_Featured_Pickaxe_ID_488_PumpkinSpice1H",
+        "price": 800
+    },
+    "daily31": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_191_Banana"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_191_Banana.DA_Featured_Pickaxe_ID_191_Banana",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_191_Banana.DA_Featured_Pickaxe_ID_191_Banana",
+        "price": 800
+    },
+    "daily32": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_452_DarkNinjaPurple1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_452_DarkNinjaPurple1H.DA_Featured_Pickaxe_ID_452_DarkNinjaPurple1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_452_DarkNinjaPurple1H.DA_Featured_Pickaxe_ID_452_DarkNinjaPurple1H",
+        "price": 1200
+    },
+    "daily33": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_509_IceClaw1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_509_IceClaw1H.DA_Featured_Pickaxe_ID_509_IceClaw1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_509_IceClaw1H.DA_Featured_Pickaxe_ID_509_IceClaw1H",
+        "price": 800
+    },
+    "daily34": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_358_CuteDuoMale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_358_CuteDuoMale.DA_Featured_Pickaxe_ID_358_CuteDuoMale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_358_CuteDuoMale.DA_Featured_Pickaxe_ID_358_CuteDuoMale",
+        "price": 800
+    },
+    "daily35": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_466_CavalryFemale1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_466_CavalryFemale1H.DA_Featured_Pickaxe_ID_466_CavalryFemale1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_466_CavalryFemale1H.DA_Featured_Pickaxe_ID_466_CavalryFemale1H",
+        "price": 500
+    },
+    "daily36": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_449_TripleScoopFemale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_449_TripleScoopFemale.DA_Featured_Pickaxe_ID_449_TripleScoopFemale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_449_TripleScoopFemale.DA_Featured_Pickaxe_ID_449_TripleScoopFemale",
+        "price": 800
+    },
+    "daily37": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_398_WildCatFemale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_398_WildCatFemale.DA_Featured_Pickaxe_ID_398_WildCatFemale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_398_WildCatFemale.DA_Featured_Pickaxe_ID_398_WildCatFemale",
+        "price": 1200
+    },
+    "daily38": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_428_SharkSuitMale1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_428_SharkSuitMale1H.DA_Featured_Pickaxe_ID_428_SharkSuitMale1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_428_SharkSuitMale1H.DA_Featured_Pickaxe_ID_428_SharkSuitMale1H",
+        "price": 500
+    },
+    "daily39": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_377_SpyTechFemale1H"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_377_SpyTechFemale1H.DA_Featured_Pickaxe_ID_377_SpyTechFemale1H",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_377_SpyTechFemale1H.DA_Featured_Pickaxe_ID_377_SpyTechFemale1H",
+        "price": 500
+    },
+    "daily40": {
+        "itemGrants": [
+            "AthenaPickaxe:Pickaxe_ID_346_NeonGraffiti"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_346_NeonGraffiti.DA_Featured_Pickaxe_ID_346_NeonGraffiti",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Pickaxe_ID_346_NeonGraffiti.DA_Featured_Pickaxe_ID_346_NeonGraffiti",
+        "price": 1200
+    },
+    "daily41": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_148_CyberScavenger"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_148_CyberScavenger.DA_Featured_Glider_ID_148_CyberScavenger",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_148_CyberScavenger.DA_Featured_Glider_ID_148_CyberScavenger",
+        "price": 800
+    },
+    "daily42": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_204_CardboardCrew"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_204_CardboardCrew.DA_Featured_Glider_ID_204_CardboardCrew",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_204_CardboardCrew.DA_Featured_Glider_ID_204_CardboardCrew",
+        "price": 800
+    },
+    "daily43": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_141_AshtonBoardwalk"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_141_AshtonBoardwalk.DA_Featured_Glider_ID_141_AshtonBoardwalk",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_141_AshtonBoardwalk.DA_Featured_Glider_ID_141_AshtonBoardwalk",
+        "price": 1200
+    },
+    "daily44": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_192_Present"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_192_Present.DA_Featured_Glider_ID_192_Present",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_192_Present.DA_Featured_Glider_ID_192_Present",
+        "price": 500
+    },
+    "daily45": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_250_EmbersMale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_250_EmbersMale.DA_Featured_Glider_ID_250_EmbersMale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_250_EmbersMale.DA_Featured_Glider_ID_250_EmbersMale",
+        "price": 1200
+    },
+    "daily46": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_155_Jellyfish"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_155_Jellyfish.DA_Featured_Glider_ID_155_Jellyfish",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_155_Jellyfish.DA_Featured_Glider_ID_155_Jellyfish",
+        "price": 1200
+    },
+    "daily47": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_108_Krampus"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_108_Krampus.DA_Featured_Glider_ID_108_Krampus",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_108_Krampus.DA_Featured_Glider_ID_108_Krampus",
+        "price": 1200
+    },
+    "daily48": {
+        "itemGrants": [
+            "AthenaGlider:Glider_ID_228_CelestialFemale"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_228_CelestialFemale.DA_Featured_Glider_ID_228_CelestialFemale",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Glider_ID_228_CelestialFemale.DA_Featured_Glider_ID_228_CelestialFemale",
+        "price": 800
+    },
+    "daily49": {
+        "itemGrants": [
+            "AthenaItemWrap:Wrap_046_Demon"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_046_Demon.DA_Featured_Wrap_046_Demon",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_046_Demon.DA_Featured_Wrap_046_Demon",
+        "price": 500
+    },
+    "daily50": {
+        "itemGrants": [
+            "AthenaItemWrap:Wrap_078_SlurpJuice"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_078_SlurpJuice.DA_Featured_Wrap_078_SlurpJuice",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_078_SlurpJuice.DA_Featured_Wrap_078_SlurpJuice",
+        "price": 700
+    },
+    "daily51": {
+        "itemGrants": [
+            "AthenaItemWrap:Wrap_080_Blackout1"
+        ],
+        "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_080_Blackout1.DA_Featured_Wrap_080_Blackout1",
+        "NewDisplayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_Wrap_080_Blackout1.DA_Featured_Wrap_080_Blackout1",
+        "price": 500
+    }
+}

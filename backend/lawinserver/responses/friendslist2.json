@@ -1,0 +1,47 @@
+{
+  "friends": [
+    {
+      "accountId": "LawinServer",
+      "groups": [],
+      "mutual": 0,
+      "alias": "",
+      "note": "",
+      "favorite": false,
+      "created": "2026-12-06T20:44:16.526Z"
+    },
+    {
+      "accountId": "Player",
+      "groups": [],
+      "mutual": 0,
+      "alias": "",
+      "note": "",
+      "favorite": false,
+      "created": "2026-12-06T20:46:19.730Z"
+    },
+    {
+      "accountId": "Host",
+      "groups": [],
+      "mutual": 0,
+      "alias": "",
+      "note": "",
+      "favorite": false,
+      "created": "2026-12-07T19:52:16.642Z"
+    },
+    {
+      "accountId": "ricis",
+      "groups": [],
+      "mutual": 0,
+      "alias": "",
+      "note": "",
+      "favorite": false,
+      "created": "2026-12-08T20:07:27.685Z"
+    }
+  ],
+  "incoming": [],
+  "outgoing": [],
+  "suggested": [],
+  "blocklist": [],
+  "settings": {
+    "acceptInvites": "public"
+  }
+}

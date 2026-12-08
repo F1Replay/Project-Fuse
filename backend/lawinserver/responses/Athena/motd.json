@@ -1,0 +1,135 @@
+{
+ "contentType": "collection",
+ "contentId": "motd-default-collection",
+ "tcId": "634e8e85-e2fc-4c68-bb10-93604cf6605f",
+ "contentMeta": "{\"ee4bbb74ba76ef92e1303e839abeaa42\":[\"d6bb7afb-63eb-4348-8d7d-c3d72c801294\"],\"dd484731b31d032d925f9856a1918a9c\":[\"c565dde9-e269-4552-8174-ba0f0f77f144\"],\"5b893e46b65641216e3a97bd533a3fe9\":[\"e268b405-1513-4b6d-aa9c-e29fc1296794\"],\"2dd1a586bf81687c11c496f028077e82\":[\"a5227131-c79c-4e9f-bf55-3c9007ad9b20\"]}",
+ "contentItems": [
+  {
+   "contentType": "content-item",
+   "contentId": "46874c56-0973-4cbe-ac98-b580c5b36df5",
+   "tcId": "61fb3dd8-f23d-45cc-9058-058ab223ba5c",
+   "contentFields": {
+    "body": {
+     "ar": "Project Fuse",
+     "de": "Project Fuse",
+     "en": "Project Fuse",
+     "es": "Project Fuse",
+     "es-419": "Project Fuse",
+     "fr": "Project Fuse",
+     "it": "Project Fuse",
+     "ja": "Project Fuse",
+     "ko": "Project Fuse",
+     "pl": "Project Fuse",
+     "pt-BR": "Project Fuse",
+     "ru": "Project Fuse",
+     "tr": "Project Fuse"
+    },
+    "FullScreenBody": {
+     "ar": "Project Fuse",
+     "en": "Project Fuse",
+     "de": "Project Fuse",
+     "es": "Project Fuse",
+     "es-419": "Project Fuse",
+     "fr": "Project Fuse",
+     "it": "Project Fuse",
+     "ja": "Project Fuse",
+     "ko": "Project Fuse",
+     "pl": "Project Fuse",
+     "pt-BR": "Project Fuse",
+     "ru": "Project Fuse",
+     "tr": "Project Fuse"
+    },
+    "entryType": "Website",
+    "image": [
+     {
+      "width": 1920,
+      "height": 1080,
+      "url": "https://fortnite-public-service-prod11.ol.epicgames.com/images/fusebanner.jpg"
+     }
+    ],
+    "FullScreenBackground": {
+     "Image": [
+      {
+       "width": 1920,
+       "height": 1080,
+       "url": "https://fortnite-public-service-prod11.ol.epicgames.com/images/motd.png"
+      }
+     ],
+     "_type": "FullScreenBackground"
+    },
+    "tabTitleOverride": "Project Fuse",
+    "TeaserTitle": {
+     "ar": "Welcome to Project Fuse!",
+     "en": "Welcome to Project Fuse!",
+     "de": "Welcome to Project Fuse!",
+     "es": "Welcome to Project Fuse!",
+     "es-419": "Welcome to Project Fuse!",
+     "fr": "Welcome to Project Fuse!",
+     "it": "Welcome to Project Fuse!",
+     "ja": "Welcome to Project Fuse!",
+     "ko": "Welcome to Project Fuse!",
+     "pl": "Welcome to Project Fuse!",
+     "pt-BR": "Welcome to Project Fuse!",
+     "ru": "Welcome to Project Fuse!",
+     "tr": "Welcome to Project Fuse!"
+    },
+    "tileImage": [
+     {
+      "width": 1024,
+      "height": 512,
+      "url": "https://fortnite-public-service-prod11.ol.epicgames.com/images/fusebanner-tile.jpg"
+     }
+    ],
+    "TeaserBackground": {
+     "Image": [
+      {
+       "width": 1024,
+       "height": 512,
+       "url": "https://fortnite-public-service-prod11.ol.epicgames.com/images/motd-s.png"
+      }
+     ],
+     "_type": "TeaserBackground"
+    },
+    "title": {
+     "ar": "Welcome to Project Fuse!",
+     "en": "Welcome to Project Fuse!",
+     "de": "Welcome to Project Fuse!",
+     "es": "Welcome to Project Fuse!",
+     "es-419": "Welcome to Project Fuse!",
+     "fr": "Welcome to Project Fuse!",
+     "it": "Welcome to Project Fuse!",
+     "ja": "Welcome to Project Fuse!",
+     "ko": "Welcome to Project Fuse!",
+     "pl": "Welcome to Project Fuse!",
+     "pt-BR": "Welcome to Project Fuse!",
+     "ru": "Welcome to Project Fuse!",
+     "tr": "Welcome to Project Fuse!"
+    },
+    "FullScreenTitle": {
+     "ar": "Welcome to Project Fuse!",
+     "en": "Welcome to Project Fuse!",
+     "de": "Welcome to Project Fuse!",
+     "es": "Welcome to Project Fuse!",
+     "es-419": "Welcome to Project Fuse!",
+     "fr": "Welcome to Project Fuse!",
+     "it": "Welcome to Project Fuse!",
+     "ja": "Welcome to Project Fuse!",
+     "ko": "Welcome to Project Fuse!",
+     "pl": "Welcome to Project Fuse!",
+     "pt-BR": "Welcome to Project Fuse!",
+     "ru": "Welcome to Project Fuse!",
+     "tr": "Welcome to Project Fuse!"
+    },
+    "VerticalTextLayout": false,
+    "videoAutoplay": false,
+    "videoLoop": false,
+    "videoMute": false,
+    "videoStreamingEnabled": false,
+    "websiteButtonText": "",
+    "websiteURL": ""
+   },
+   "contentHash": "lawinscontenthashlol",
+   "contentSchemaName": "MotdWebsiteNewsWithVideo"
+  }
+ ]
+}

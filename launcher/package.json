@@ -1,0 +1,14 @@
+﻿{
+  "name": "project-fuse-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project Fuse desktop launcher",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0"
+  }
+}

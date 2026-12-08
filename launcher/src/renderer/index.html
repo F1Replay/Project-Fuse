@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; img-src 'self' https://cdn.discordapp.com data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self';" />
+    <title>Project Fuse</title>
+    <link rel="icon" href="../assets/brand/fuse.ico" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-screen="login" data-reduced="false">
+
+<div class="atmosphere" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid"></span>
+</div>
+
+<header class="titlebar" id="titlebar">
+    <div class="titlebar__brand">
+        <img class="brand-logo brand-logo--title" src="../assets/brand/fuselogo.png" alt="Project Fuse" />
+        <span class="titlebar__channel">Launcher</span>
+    </div>
+    <div class="titlebar__controls">
+        <button class="winbtn" data-win="minimize" aria-label="Minimize">
+            <svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg>
+        </button>
+        <button class="winbtn" data-win="maximize" aria-label="Maximize">
+            <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1.2" /></svg>
+        </button>
+        <button class="winbtn winbtn--close" data-win="close" aria-label="Close">
+            <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+        </button>
+    </div>
+</header>
+
+<!-- ============================================================ LOGIN -->
+<main class="screen screen--login" id="screen-login">
+    <section class="login glass">
+        <div class="login__mark">
+            <img class="brand-logo brand-logo--login" src="../assets/brand/fuselogo.png" alt="Project Fuse" />
+        </div>
+        <p class="login__subtitle">Your gaming experience starts here.</p>
+
+        <button class="btn btn--discord" id="discord-btn">
+            <span class="btn__glow"></span>
+            <svg class="discord-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.05 0 .07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.78 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.35c-1.18 0-2.15-1.08-2.15-2.41 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.33-.95 2.41-2.15 2.41Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.41 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.33-.94 2.41-2.15 2.41Z" />
+            </svg>
+            <span class="btn__label">Continue with Discord</span>
+            <span class="btn__spin" aria-hidden="true"></span>
+        </button>
+
+        <p class="login__state" id="login-state" role="status" aria-live="polite">
+            Sign in to continue to your library.
+        </p>
+
+        <p class="login__privacy">
+            Fuse never sees your Discord password. Authentication happens in your browser
+            through Discord's official OAuth2 flow with PKCE.
+        </p>
+    </section>
+</main>
+
+<!-- ========================================================= DASHBOARD -->
+<main class="screen screen--app" id="screen-app" hidden>
+    <nav class="nav">
+        <div class="nav__brand">
+            <img class="brand-logo brand-logo--nav" src="../assets/brand/fuselogo.png" alt="Fuse" />
+        </div>
+
+        <div class="nav__tabs" role="tablist">
+            <button class="tab is-active" data-view="home" role="tab">Home</button>
+            <button class="tab" data-view="library" role="tab">Library</button>
+            <button class="tab" data-view="ranked" role="tab">Ranked</button>
+            <button class="tab" data-view="news" role="tab">News</button>
+            <button class="tab" data-view="settings" role="tab">Settings</button>
+        </div>
+
+        <div class="nav__right">
+            <button class="profile" id="profile-btn" aria-haspopup="menu" aria-expanded="false">
+                <span class="profile__avatar" id="profile-avatar"></span>
+                <span class="profile__name" id="profile-name">Signing in</span>
+                <svg class="profile__chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5l3-3" /></svg>
+            </button>
+
+            <div class="dropdown glass" id="profile-menu" role="menu" hidden>
+                <div class="dropdown__head">
+                    <span class="dropdown__name" id="menu-name">Unknown</span>
+                    <span class="dropdown__id" id="menu-id">—</span>
+                </div>
+                <div class="dropdown__status" id="menu-status">Connected to Discord</div>
+                <button class="dropdown__item" data-action="settings" role="menuitem">Account settings</button>
+                <button class="dropdown__item dropdown__item--danger" data-action="logout" role="menuitem">Sign out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ------------------------------------------------------------ HOME -->
+    <section class="view is-active" id="view-home">
+        <div class="hero glass">
+            <div class="hero__art" aria-hidden="true">
+                <svg class="hero__scene" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2b1d55" />
+                            <stop offset="45%" stop-color="#3a2a6e" />
+                            <stop offset="100%" stop-color="#101020" />
+                        </linearGradient>
+                        <linearGradient id="storm" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#8b7cff" stop-opacity="0.55" />
+                            <stop offset="100%" stop-color="#4aa0d8" stop-opacity="0.15" />
+                        </linearGradient>
+                        <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1b1830" />
+                            <stop offset="100%" stop-color="#0b0b14" />
+                        </linearGradient>
+                        <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#cfd8ff" stop-opacity="0.85" />
+                            <stop offset="100%" stop-color="#8b7cff" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <rect width="640" height="420" fill="url(#sky)" />
+
+                    <circle cx="455" cy="150" r="190" fill="url(#storm)" />
+                    <circle cx="455" cy="150" r="74" fill="url(#eye)" />
+                    <circle cx="455" cy="150" r="74" fill="none" stroke="#cfd8ff" stroke-opacity="0.5" stroke-width="1.5" />
+
+                    <path d="M0 250 L90 190 L150 232 L220 170 L300 244 L360 205 L430 268 L500 220 L580 270 L640 240 L640 420 L0 420 Z" fill="url(#ridge)" opacity="0.92" />
+                    <path d="M0 300 L70 262 L150 300 L230 250 L320 306 L400 268 L480 314 L570 276 L640 310 L640 420 L0 420 Z" fill="#0a0a12" />
+
+                    <g fill="#dfe6ff" opacity="0.65">
+                        <circle cx="80" cy="70" r="1.4" />
+                        <circle cx="140" cy="40" r="1" />
+                        <circle cx="220" cy="86" r="1.2" />
+                        <circle cx="300" cy="52" r="1" />
+                        <circle cx="360" cy="96" r="1.3" />
+                        <circle cx="540" cy="60" r="1.1" />
+                        <circle cx="600" cy="120" r="1.4" />
+                        <circle cx="40" cy="140" r="1" />
+                    </g>
+                </svg>
+                <span class="hero__artGlow"></span>
+                <span class="hero__badge">Chapter 3 / Season 1</span>
+            </div>
+
+            <div class="hero__body">
+                <div class="hero__eyebrow">
+                    <span class="pill pill--live"><i></i> Live</span>
+                    <span class="pill pill--soft">Solo Arena Lategame</span>
+                </div>
+
+                <h2 class="hero__title">Fortnite <span>19.10</span></h2>
+                <p class="hero__desc">
+                    Ranked endgame. One life, the final circle closing from 6,000 down to zero,
+                    rotating every 30 seconds. Drop in, take the loadout, survive the storm.
+                </p>
+
+                <div class="hero__actions">
+                    <button class="btn btn--play" id="play-btn">
+                        <span class="btn__glow"></span>
+                        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6L11 7z" /></svg>
+                        <span class="btn__label">Play</span>
+                    </button>
+                    <button class="btn btn--ghost" id="stop-btn">Stop</button>
+                </div>
+
+                <div class="hero__meta">
+                    <span id="hero-status">Checking your installation…</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="build glass" id="build-panel">
+            <div class="build__body">
+                <div class="build__head">
+                    <h3>Your build</h3>
+                    <span class="pill pill--soft" id="build-pill">Not configured</span>
+                </div>
+
+                <p class="build__path" id="build-path">Point Fuse at your Fortnite 19.10 folder. Play installs the runtime there and launches it.</p>
+
+                <div class="build__steps" id="build-steps" hidden></div>
+
+                <div class="build__actions">
+                    <button class="btn btn--ghost btn--sm" id="build-choose">Choose folder</button>
+                    <button class="btn btn--ghost btn--sm" id="build-install">Install files</button>
+                </div>
+            </div>
+
+            <div class="build__side">
+                <h4>Ranked</h4>
+                <ol class="mini-board" id="mini-board">
+                    <li class="mini-board__empty">No matches recorded yet.</li>
+                </ol>
+                <button class="link" data-view-jump="ranked">Open leaderboard</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- --------------------------------------------------------- LIBRARY -->
+    <section class="view" id="view-library">
+        <header class="view__head">
+            <h2>Library</h2>
+            <p>Installed builds Fuse can launch right now.</p>
+        </header>
+
+        <article class="library-item glass">
+            <div class="library-item__art" aria-hidden="true"></div>
+            <div class="library-item__body">
+                <h3>Fortnite <span>19.10</span></h3>
+                <p id="library-status">Verifying files…</p>
+                <div class="library-item__tags">
+                    <span class="pill pill--soft">Chapter 3 · Season 1</span>
+                    <span class="pill pill--soft">Project Fuse</span>
+                </div>
+            </div>
+            <div class="library-item__actions">
+                <button class="btn btn--play btn--sm" id="library-play">
+                    <span class="btn__label">Play</span>
+                </button>
+            </div>
+        </article>
+
+        <p class="empty-note">More builds will appear here as support is added.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- RANKED -->
+    <section class="view" id="view-ranked">
+        <header class="view__head">
+            <h2>Ranked</h2>
+            <p>Points from placements, kills and wins. Endgame leaderboard.</p>
+        </header>
+
+        <div class="ranked">
+            <section class="panel glass ranked__board">
+                <table class="board">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Player</th>
+                            <th>Points</th>
+                            <th>Wins</th>
+                            <th>Kills</th>
+                            <th>Matches</th>
+                            <th>V-Bucks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="board-body">
+                        <tr><td colspan="7" class="board__empty">No matches recorded yet - play a session and results land here.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <aside class="panel glass ranked__rules">
+                <h3>Scoring</h3>
+                <div class="row"><span class="row__label">Kill</span><span class="row__value">+10 pts - 100 V-Bucks</span></div>
+                <div class="row"><span class="row__label">Win</span><span class="row__value">+60 pts - 300 V-Bucks</span></div>
+                <div class="row"><span class="row__label">2nd</span><span class="row__value">+45 pts</span></div>
+                <div class="row"><span class="row__label">3rd</span><span class="row__value">+35 pts</span></div>
+                <div class="row"><span class="row__label">Top 5</span><span class="row__value">+25 pts</span></div>
+                <div class="row"><span class="row__label">Top 10</span><span class="row__value">+15 pts</span></div>
+                <div class="row"><span class="row__label">Else</span><span class="row__value">+5 pts</span></div>
+                <div class="panel__actions">
+                    <button class="btn btn--ghost btn--sm btn--danger" id="clear-board">Reset leaderboard</button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ NEWS -->
+    <section class="view" id="view-news">
+        <header class="view__head">
+            <h2>News</h2>
+            <p>Patch notes and server updates.</p>
+        </header>
+
+        <div class="news">
+            <article class="news-item glass">
+                <span class="pill pill--soft">Launcher</span>
+                <h3>Fuse launcher, first look</h3>
+                <p>Glass interface, Discord sign-in and one-click match start. Sessions are stored encrypted on your machine.</p>
+                <time>Today</time>
+            </article>
+
+            <article class="news-item glass">
+                <span class="pill pill--soft">Gameplay</span>
+                <h3>Moving endgame storm</h3>
+                <p>The storm now walks across the map: 6,000 → 3,000 → 1,500 → 700 → 250 → 0, with 30 second holds and health-only damage.</p>
+                <time>This week</time>
+            </article>
+
+            <article class="news-item glass">
+                <span class="pill pill--soft">Shop</span>
+                <h3>Daily rotation is live</h3>
+                <p>24 outfits, 16 pickaxes, 8 gliders and 3 wraps rotate every day at 00:00 UTC, priced by rarity.</p>
+                <time>This week</time>
+            </article>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------- SETTINGS -->
+    <section class="view" id="view-settings">
+        <header class="view__head">
+            <h2>Settings</h2>
+            <p>Account, application and diagnostics.</p>
+        </header>
+
+        <div class="settings">
+            <section class="panel glass">
+                <h3>Discord account</h3>
+                <div class="row">
+                    <span class="row__label">Status</span>
+                    <span class="row__value" id="settings-auth">Not connected</span>
+                </div>
+                <div class="row">
+                    <span class="row__label">User ID</span>
+                    <span class="row__value mono" id="settings-user-id">—</span>
+                </div>
+                <div class="row">
+                    <span class="row__label">Scopes</span>
+                    <span class="row__value mono" id="settings-scopes">—</span>
+                </div>
+                <div class="row">
+                    <span class="row__label">Session expires</span>
+                    <span class="row__value" id="settings-expiry">—</span>
+                </div>
+                <div class="panel__actions">
+                    <button class="btn btn--ghost btn--sm" id="refresh-session">Refresh session</button>
+                    <button class="btn btn--ghost btn--sm btn--danger" id="logout-btn">Sign out</button>
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <h3>Discord application</h3>
+                <label class="field">
+                    <span class="field__label">Client ID</span>
+                    <input class="input" id="client-id" placeholder="Discord application client ID" spellcheck="false" />
+                </label>
+                <label class="field">
+                    <span class="field__label">Loopback port</span>
+                    <input class="input" id="redirect-port" type="number" min="1024" max="65535" />
+                </label>
+                <p class="field__hint">
+                    Register <span class="mono" id="redirect-hint">http://127.0.0.1:53682/callback</span>
+                    as a redirect URI in the Discord developer portal. No client secret is used — the flow is PKCE only.
+                </p>
+                <div class="panel__actions">
+                    <button class="btn btn--ghost btn--sm" id="save-discord">Save</button>
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <h3>Experience</h3>
+                <label class="toggle">
+                    <input type="checkbox" id="reduce-motion" />
+                    <span class="toggle__track"><span class="toggle__thumb"></span></span>
+                    <span class="toggle__label">Reduce motion</span>
+                </label>
+                <label class="toggle">
+                    <input type="checkbox" id="auto-backend" />
+                    <span class="toggle__track"><span class="toggle__thumb"></span></span>
+                    <span class="toggle__label">Start backend with game</span>
+                </label>
+            </section>
+
+            <section class="panel glass">
+                <h3>Diagnostics</h3>
+                <div class="row">
+                    <span class="row__label">Launcher</span>
+                    <span class="row__value mono" id="diag-version">—</span>
+                </div>
+                <div class="row">
+                    <span class="row__label">Runtime</span>
+                    <span class="row__value mono" id="diag-runtime">—</span>
+                </div>
+                <div class="row">
+                    <span class="row__label">Install</span>
+                    <span class="row__value mono" id="diag-install">—</span>
+                </div>
+                <pre class="log" id="log-output" aria-live="polite"></pre>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

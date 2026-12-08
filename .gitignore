@@ -1,0 +1,37 @@
+# build output
+dist/
+payload/
+*.msi
+*.wixobj
+*.wixpdb
+out/
+capture.png
+release_check.png
+
+# dependencies (npm install / bundled runtimes)
+node_modules/
+runtime/node.exe
+runtime/python/
+runtime/*.zip
+
+# logs, dumps, local state
+logs/
+*.log
+*.obj
+*.ifc
+*.iobj
+*.ipdb
+*.pdb
+*.tlog
+
+# server state that must never be committed with real data
+backend/lawinserver/profiles-backup-*/
+backend/lawinserver/Config/shop_state.json
+
+# os noise
+.DS_Store
+Thumbs.db
+
+tools/wix/
+installer/msi/
+installer/bin-src/*.exe

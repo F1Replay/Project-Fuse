@@ -1,0 +1,20 @@
+{
+  "_id": "LawinServer",
+  "created": "0001-01-01T00:00:00.000Z",
+  "updated": "2026-12-08T21:18:06.419Z",
+  "rvn": 1,
+  "wipeNumber": 1,
+  "accountId": "LawinServer",
+  "profileId": "common_public",
+  "version": "no_version",
+  "items": {},
+  "stats": {
+    "attributes": {
+      "banner_color": "DefaultColor15",
+      "homebase_name": "l",
+      "banner_icon": "SurvivalBannerStonewoodComplete",
+      "inventory_limit_bonus": 0
+    }
+  },
+  "commandRevision": 1
+}

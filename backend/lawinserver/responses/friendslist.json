@@ -1,0 +1,30 @@
+[
+  {
+    "accountId": "LawinServer",
+    "status": "ACCEPTED",
+    "direction": "OUTBOUND",
+    "created": "2026-12-06T20:44:16.526Z",
+    "favorite": false
+  },
+  {
+    "accountId": "Player",
+    "status": "ACCEPTED",
+    "direction": "OUTBOUND",
+    "created": "2026-12-06T20:46:19.730Z",
+    "favorite": false
+  },
+  {
+    "accountId": "Host",
+    "status": "ACCEPTED",
+    "direction": "OUTBOUND",
+    "created": "2026-12-07T19:52:16.642Z",
+    "favorite": false
+  },
+  {
+    "accountId": "ricis",
+    "status": "ACCEPTED",
+    "direction": "OUTBOUND",
+    "created": "2026-12-08T20:07:27.685Z",
+    "favorite": false
+  }
+]

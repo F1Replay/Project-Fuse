@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product
+        Id="*"
+        Name="Project Fuse"
+        Language="1033"
+        Version="1.0.0.0"
+        Manufacturer="Project Fuse"
+        UpgradeCode="C4B6F2A1-8E7D-4A3C-9F51-2B7A5E6C1D33">
+
+        <Package
+            InstallerVersion="500"
+            Compressed="yes"
+            InstallScope="perMachine"
+            Platform="x64"
+            Description="Project Fuse - 19.10 launcher and server"
+            Comments="Installs the Project Fuse launcher, server backend and bundled runtimes." />
+
+        <MajorUpgrade
+            DowngradeErrorMessage="A newer version of Project Fuse is already installed."
+            AllowSameVersionUpgrades="yes" />
+
+        <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+        <Icon Id="FuseIcon" SourceFile="$(var.BrandDir)\fuse.ico" />
+        <Property Id="ARPPRODUCTICON" Value="FuseIcon" />
+        <Property Id="ARPCOMMENTS" Value="Fuse 19.10 launcher, server backend and bundled runtimes." />
+
+        <WixVariable Id="WixUIBannerBmp" Value="$(var.BrandDir)\banner.bmp" />
+        <WixVariable Id="WixUIDialogBmp" Value="$(var.BrandDir)\dialog.bmp" />
+
+        <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+        <UIRef Id="WixUI_InstallDir" />
+
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Project Fuse" />
+        <CustomAction Id="SetShellExecTarget" Property="WixShellExecTarget" Value="[INSTALLFOLDER]ProjectFuse.exe" />
+        <CustomAction Id="LaunchApp" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
+
+        <InstallUISequence>
+            <Custom Action="SetShellExecTarget" Before="ExecuteAction">NOT Installed</Custom>
+        </InstallUISequence>
+
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="ProgramFiles64Folder">
+                <Directory Id="INSTALLFOLDER" Name="Project Fuse" />
+            </Directory>
+            <Directory Id="DesktopFolder" />
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="AppMenuDir" Name="Project Fuse" />
+            </Directory>
+        </Directory>
+
+        <DirectoryRef Id="INSTALLFOLDER">
+            <Component Id="HostsHelper" Guid="*">
+                <File Id="HostsHelperExe" Source="bin\hosts-helper.exe" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="*">
+                <Shortcut
+                    Id="DesktopShortcutLink"
+                    Name="Project Fuse"
+                    Description="Project Fuse 19.10"
+                    Target="[INSTALLFOLDER]ProjectFuse.exe"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="FuseIcon" />
+                <RegistryValue Root="HKLM" Key="Software\ProjectFuse" Name="desktop" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="AppMenuDir">
+            <Component Id="MenuShortcut" Guid="*">
+                <Shortcut
+                    Id="MenuShortcutLink"
+                    Name="Project Fuse"
+                    Description="Project Fuse 19.10"
+                    Target="[INSTALLFOLDER]ProjectFuse.exe"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="FuseIcon" />
+                <RemoveFolder Id="AppMenuDirRemove" On="uninstall" />
+                <RegistryValue Root="HKLM" Key="Software\ProjectFuse" Name="menu" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+
+        <Feature Id="Main" Title="Project Fuse" Level="1">
+            <ComponentGroupRef Id="PayloadFiles" />
+            <ComponentRef Id="HostsHelper" />
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentRef Id="MenuShortcut" />
+        </Feature>
+
+        <CustomAction
+            Id="HostsInstall"
+            FileKey="HostsHelperExe"
+            ExeCommand="install &quot;[INSTALLFOLDER]&quot;"
+            Execute="deferred"
+            Impersonate="no"
+            Return="ignore" />
+
+        <CustomAction
+            Id="HostsRemove"
+            FileKey="HostsHelperExe"
+            ExeCommand="uninstall"
+            Execute="deferred"
+            Impersonate="no"
+            Return="ignore" />
+
+        <InstallExecuteSequence>
+            <Custom Action="HostsInstall" After="InstallFiles">NOT Installed</Custom>
+            <Custom Action="HostsRemove" Before="RemoveFiles">REMOVE="ALL"</Custom>
+        </InstallExecuteSequence>
+
+        <UI>
+            <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApp">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed</Publish>
+        </UI>
+    </Product>
+</Wix>

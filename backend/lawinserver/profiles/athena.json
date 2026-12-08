@@ -1,0 +1,142 @@
+{
+  "_id": "LawinServer",
+  "created": "0001-01-01T00:00:00.000Z",
+  "updated": "2026-12-08T21:18:06.411Z",
+  "rvn": 1,
+  "wipeNumber": 1,
+  "accountId": "LawinServer",
+  "profileId": "athena",
+  "version": "no_version",
+  "items": {
+    "lawin-loadout": {
+      "templateId": "CosmeticLocker:cosmeticlocker_athena",
+      "attributes": {
+        "locker_slots_data": {
+          "slots": {
+            "MusicPack": {
+              "items": [
+                ""
+              ]
+            },
+            "Character": {
+              "items": [
+                ""
+              ]
+            },
+            "Backpack": {
+              "items": [
+                ""
+              ]
+            },
+            "SkyDiveContrail": {
+              "items": [
+                ""
+              ]
+            },
+            "Dance": {
+              "items": [
+                ""
+              ]
+            },
+            "LoadingScreen": {
+              "items": [
+                ""
+              ]
+            },
+            "Pickaxe": {
+              "items": [
+                ""
+              ]
+            },
+            "Glider": {
+              "items": [
+                ""
+              ]
+            },
+            "ItemWrap": {
+              "items": [
+                ""
+              ]
+            }
+          }
+        },
+        "use_count": 0,
+        "banner_icon_template": "BRSeason03Shark",
+        "banner_color_template": "DefaultColor4",
+        "locker_name": "LawinServer",
+        "item_seen": false,
+        "favorite": false
+      },
+      "quantity": 1
+    }
+  },
+  "stats": {
+    "attributes": {
+      "past_seasons": [],
+      "season_match_boost": 1,
+      "loadouts": [
+        "lawin-loadout"
+      ],
+      "favorite_victorypose": "",
+      "mfa_reward_claimed": false,
+      "quest_manager": {
+        "dailyLoginInterval": "2026-12-08T21:18:06.411Z",
+        "dailyQuestRerolls": 1
+      },
+      "book_level": 1,
+      "season_num": 19,
+      "favorite_consumableemote": "",
+      "banner_color": "DefaultColor1",
+      "favorite_callingcard": "",
+      "favorite_character": "",
+      "favorite_spray": [],
+      "book_xp": 0,
+      "battlestars": 0,
+      "battlestars_season_total": 0,
+      "style_points": 0,
+      "alien_style_points": 0,
+      "party_assist_quest": "",
+      "pinned_quest": "",
+      "purchased_bp_offers": [],
+      "favorite_loadingscreen": "",
+      "book_purchased": false,
+      "lifetime_wins": 0,
+      "favorite_hat": "",
+      "level": 1,
+      "favorite_battlebus": "",
+      "favorite_mapmarker": "",
+      "favorite_vehicledeco": "",
+      "accountLevel": 1,
+      "favorite_backpack": "",
+      "favorite_dance": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "inventory_limit_bonus": 0,
+      "last_applied_loadout": "",
+      "favorite_skydivecontrail": "",
+      "favorite_pickaxe": "AthenaPickaxe:DefaultPickaxe",
+      "favorite_glider": "AthenaGlider:DefaultGlider",
+      "daily_rewards": {},
+      "xp": 0,
+      "season_friend_match_boost": 1,
+      "active_loadout_index": 0,
+      "favorite_musicpack": "",
+      "banner_icon": "StandardBanner1",
+      "favorite_itemwraps": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  "commandRevision": 1
+}
