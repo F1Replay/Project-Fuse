@@ -102,15 +102,15 @@ function renderAuth(status) {
     switch (status.state) {
         case 'authorizing':
             setBusy(true);
-            setLoginState('Opening Discord in your browser…');
+            setLoginState('Opening Discord in your browser...');
             break;
         case 'waiting':
             setBusy(true);
-            setLoginState('Waiting for you to approve Fuse in Discord…');
+            setLoginState('Waiting for you to approve Fuse in Discord...');
             break;
         case 'refreshing':
             setBusy(true);
-            setLoginState('Refreshing your session…');
+            setLoginState('Refreshing your session...');
             break;
         case 'expired':
             setBusy(false);
@@ -151,9 +151,9 @@ function renderProfile(user, status) {
 function renderSettingsAuth(status) {
     const labels = {
         unauthenticated: 'Not connected',
-        authorizing: 'Opening Discord…',
-        waiting: 'Waiting for approval…',
-        refreshing: 'Refreshing…',
+        authorizing: 'Opening Discord...',
+        waiting: 'Waiting for approval...',
+        refreshing: 'Refreshing...',
         authenticated: 'Connected',
         expired: 'Session expired',
         error: 'Sign-in error',
@@ -322,8 +322,8 @@ async function boot() {
 
     applySettings(state.settings);
 
-    el('#diag-version').textContent = `${state.info.name} ${state.info.version} · Electron ${state.info.electron}`;
-    el('#diag-runtime').textContent = `Node ${state.info.node} · Chromium ${state.info.chrome}`;
+    el('#diag-version').textContent = `${state.info.name} ${state.info.version} - Electron ${state.info.electron}`;
+    el('#diag-runtime').textContent = `Node ${state.info.node} - Chromium ${state.info.chrome}`;
 
     const status = await fuse.auth.status();
     renderAuth(status);
@@ -352,7 +352,10 @@ async function boot() {
 
     fuse.auth.onStatus(renderAuth);
     fuse.runtime.onState(renderRuntime);
-    fuse.runtime.onLog(pushLog);
+    fuse.runtime.onLog((entry) => {
+        pushLog(entry);
+        followLaunchLog(entry);
+    });
 
     el('#log-output').textContent = '';
 }
@@ -399,29 +402,102 @@ el('#profile-menu').addEventListener('click', async (event) => {
     }
 });
 
+// ------------------------------------------------------------------ launching
+// The whole start takes 1-2 minutes (DLL copy, backend, headless host, client),
+// so the button carries the state and a clock while it happens.
+let launchClock = null;
+let launchStartedAt = 0;
+let launchMessage = '';
+
+function paintLaunch() {
+    const elapsed = Math.floor((Date.now() - launchStartedAt) / 1000);
+    const clock = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
+
+    el('#hero-status').textContent = `${launchMessage} - ${clock}`;
+}
+
+function setLaunching(active, message) {
+    const button = el('#play-btn');
+
+    button.classList.toggle('is-launching', active);
+    button.disabled = active;
+    el('#play-label').textContent = active ? 'Launching' : 'Play';
+
+    if (!active) {
+        clearInterval(launchClock);
+        launchClock = null;
+        return;
+    }
+
+    launchMessage = message || 'Launching';
+
+    if (!launchClock) {
+        launchStartedAt = Date.now();
+        launchClock = setInterval(paintLaunch, 500);
+    }
+
+    paintLaunch();
+}
+
+// the injector narrates its stages; surface them instead of a dead button
+function followLaunchLog(entry) {
+    if (!el('#play-btn').classList.contains('is-launching')) return;
+
+    const message = String(entry.message || '');
+
+    if (message.includes('backend already listening') || message.includes('backend up')) {
+        launchMessage = 'Backend up ? starting server';
+    } else if (message.includes('launch [host]') || message.includes('[host] pid')) {
+        launchMessage = 'Server starting';
+    } else if (message.includes('injecting reboot_dll') || message.includes('waiting 14s')) {
+        launchMessage = 'Server up ? launching game';
+    } else if (message.includes('launch [game]') || message.includes('[game] pid')) {
+        launchMessage = 'Game launching (this is the slow part)';
+    } else if (message.includes('supervising')) {
+        launchMessage = 'Game window coming up';
+
+        clearTimeout(followLaunchLog.done);
+        followLaunchLog.done = setTimeout(() => setLaunching(false), 45000);
+    } else {
+        return;
+    }
+
+    paintLaunch();
+}
+
 async function installAndPlay() {
-    el('#play-btn').disabled = true;
     el('#hero-status').classList.remove('is-error');
-    el('#hero-status').textContent = 'Installing runtime into your build...';
+    setLaunching(true, 'Preparing the build');
 
     try {
         const install = await fuse.build.install();
 
         if (!install.ok) {
+            setLaunching(false);
             el('#hero-status').classList.add('is-error');
             el('#hero-status').textContent = install.reason || 'Install failed.';
             return;
         }
 
         renderSteps(install.steps);
-        el('#hero-status').textContent = 'Runtime installed. Starting session...';
 
-        renderRuntime(await fuse.runtime.launch());
+        setLaunching(true, 'Starting backend and server');
+
+        const runtime = await fuse.runtime.launch();
+
+        if (runtime.lastError) {
+            setLaunching(false);
+            el('#hero-status').classList.add('is-error');
+            el('#hero-status').textContent = runtime.lastError;
+            return;
+        }
+
+        renderRuntime(runtime);
+        setLaunching(true, 'Waiting for the game');
     } catch (err) {
+        setLaunching(false);
         el('#hero-status').classList.add('is-error');
         el('#hero-status').textContent = err.message;
-    } finally {
-        el('#play-btn').disabled = false;
     }
 }
 
@@ -429,7 +505,10 @@ el('#play-btn').addEventListener('click', installAndPlay);
 
 el('#library-play').addEventListener('click', () => el('#play-btn').click());
 
-el('#stop-btn').addEventListener('click', async () => renderRuntime(await fuse.runtime.stop()));
+el('#stop-btn').addEventListener('click', async () => {
+    setLaunching(false);
+    renderRuntime(await fuse.runtime.stop());
+});
 
 el('#logout-btn').addEventListener('click', async () => {
     const status = await fuse.auth.logout();
@@ -508,7 +587,14 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-const initialView = new URLSearchParams(location.search).get('view');
+const params = new URLSearchParams(location.search);
+
+// dev hook: `--demo=launching` renders the launching state for screenshots
+if (params.get('demo') === 'launching') {
+    setTimeout(() => setLaunching(true, 'Game launching (this is the slow part)'), 300);
+}
+
+const initialView = params.get('view');
 
 if (initialView) {
     showView(initialView);

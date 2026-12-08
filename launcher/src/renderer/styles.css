@@ -1606,3 +1606,40 @@ body[data-reduced="true"] .orb {
 .login__subtitle {
     margin-top: 22px;
 }
+
+
+/* ------------------------------------------------------------ play states */
+
+.btn__spinner {
+    display: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #fff;
+    animation: spin 720ms linear infinite;
+}
+
+.btn--play.is-launching {
+    cursor: progress;
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(139, 124, 255, 0.35), rgba(90, 72, 214, 0.35));
+}
+
+.btn--play.is-launching .btn__icon {
+    display: none;
+}
+
+.btn--play.is-launching .btn__spinner {
+    display: block;
+}
+
+.btn--play.is-launching .btn__label::after {
+    content: "...";
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

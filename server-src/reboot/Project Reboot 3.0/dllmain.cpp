@@ -1246,7 +1246,17 @@ DWORD WINAPI Main(LPVOID)
     }
 #endif
 
-    CreateThread(0, 0, GuiThread, 0, 0, 0);
+    // The headless host (-nullrhi) has no renderer: the ImGui menu would just be
+    // a stray "Project Reboot" window on the desktop. Skip it there.
+    bool bHeadlessHost = false;
+
+    if (auto CmdLine = GetCommandLineW())
+        bHeadlessHost = wcsstr(CmdLine, L"-nullrhi") != nullptr;
+
+    if (!bHeadlessHost)
+        CreateThread(0, 0, GuiThread, 0, 0, 0);
+    else
+        LOG_INFO(LogDev, "Project Fuse: headless host, menu disabled");
 
     while (SecondsUntilTravel > 0)
     {

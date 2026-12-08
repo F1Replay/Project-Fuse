@@ -41,9 +41,17 @@ function createWindow() {
     });
 
     const viewArg = process.argv.find((arg) => arg.startsWith('--view='));
-    const query = viewArg ? { view: viewArg.split('=')[1] } : undefined;
+    const demoArg = process.argv.find((arg) => arg.startsWith('--demo='));
 
-    mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'), query ? { query } : undefined);
+    const query = {};
+
+    if (viewArg) query.view = viewArg.split('=')[1];
+    if (demoArg) query.demo = demoArg.split('=')[1];
+
+    mainWindow.loadFile(
+        path.join(__dirname, 'renderer', 'index.html'),
+        Object.keys(query).length ? { query } : undefined
+    );
 
     mainWindow.once('ready-to-show', () => {
         mainWindow.show();
