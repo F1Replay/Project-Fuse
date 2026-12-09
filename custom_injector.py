@@ -347,6 +347,25 @@ def start_backend():
         log("backend did not open port {}".format(be.get("port", 3551)))
 
 
+def check_args():
+    """The -caldera token is the EAC handshake; without it the client boots to
+    "Fortnite was not started correctly". Catch it before launching anything."""
+    missing = []
+
+    for spec in cfg["processes"]:
+        args = spec.get("args") or []
+        if not any(str(a).startswith("-caldera=") for a in args):
+            missing.append(spec["role"])
+
+    if missing:
+        log("WARNING: config.json is missing -caldera for: {}".format(", ".join(missing)))
+        log("WARNING: the client will fail with 'Fortnite was not started correctly'")
+        log("WARNING: press Play in the launcher again to regenerate the config")
+        return False
+
+    return True
+
+
 def run_session():
     """One launch: host first, then the visible client, honouring next_after."""
     procs = []
@@ -388,6 +407,8 @@ def main():
     loop = bool(cfg.get("loop", False))
     restart_delay = float(cfg.get("restart_delay", 5))
     max_sessions = int(cfg.get("max_sessions", 0))  # 0 = unlimited
+
+    check_args()
 
     for name in cfg.get("kill_conflicts", []):
         kill_image(name)
