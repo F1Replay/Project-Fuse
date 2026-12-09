@@ -25,10 +25,28 @@ from ctypes import wintypes
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG_PATH = os.path.join(HERE, "config.json")
 LOG_PATH = os.path.join(HERE, "logs", "injector.log")
+
+def abs_path(value):
+    """Relative paths in config.json resolve against the injector folder, so a
+    server folder can be moved to another machine without editing every path."""
+    if not value:
+        return value
+    return value if os.path.isabs(value) else os.path.join(HERE, value)
+
 os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
 
 with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
     cfg = json.load(f)
+
+
+# --mode server : headless host only (the dedicated server box)
+# --mode client : the visible game only (joining someone else's server)
+# default       : both, which is the single-machine setup
+MODE = "all"
+for _arg in sys.argv[1:]:
+    if _arg.startswith("--mode"):
+        MODE = _arg.split("=", 1)[1] if "=" in _arg else sys.argv[sys.argv.index(_arg) + 1]
+        MODE = MODE.strip().lower()
 
 k32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
@@ -232,7 +250,7 @@ def inject(pid, dll_path):
 
 
 def resolve_dll(key):
-    return cfg.get("dlls", {}).get(key)
+    return abs_path(cfg.get("dlls", {}).get(key))
 
 
 def start_chain(spec_dir):
@@ -262,7 +280,7 @@ def start_chain(spec_dir):
 
 
 def launch(spec):
-    exe = cfg["fortnite_exe"]
+    exe = abs_path(cfg["fortnite_exe"])
     env = os.environ.copy()
     env.update({k: str(v) for k, v in cfg.get("env", {}).items()})
 
@@ -335,7 +353,7 @@ def start_backend():
     if wait_port(be.get("port", 3551), 1):
         log("backend already listening on {}".format(be.get("port", 3551)))
         return
-    cwd = be["cwd"]
+    cwd = abs_path(be["cwd"])
     log("starting backend: {}".format(be.get("cmd")))
     out = open(os.path.join(HERE, "logs", "lawin.out.log"), "a", encoding="utf-8")
     err = open(os.path.join(HERE, "logs", "lawin.err.log"), "a", encoding="utf-8")
@@ -408,12 +426,25 @@ def main():
     restart_delay = float(cfg.get("restart_delay", 5))
     max_sessions = int(cfg.get("max_sessions", 0))  # 0 = unlimited
 
+    wanted = {"all": {"host", "game"}, "server": {"host"}, "client": {"game"}}.get(MODE, {"host", "game"})
+
+    cfg["processes"] = [s for s in cfg["processes"] if s.get("role") in wanted]
+
+    if not cfg["processes"]:
+        log("fatal: no processes match mode {}".format(MODE))
+        return 1
+
+    log("mode: {} ({})".format(MODE, ", ".join(s["role"] for s in cfg["processes"])))
+
     check_args()
 
     for name in cfg.get("kill_conflicts", []):
         kill_image(name)
 
-    start_backend()
+    if MODE != "client":
+        start_backend()
+    else:
+        log("client mode: expecting a backend elsewhere")
 
     session = 0
     quick_failures = 0
@@ -466,7 +497,8 @@ def main():
         log("server restarts in {:.0f}s".format(delay))
         time.sleep(delay)
 
-        start_backend()
+        if MODE != "client":
+            start_backend()
 
 
 if __name__ == "__main__":
