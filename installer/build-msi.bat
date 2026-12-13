@@ -57,6 +57,10 @@ copy /y bin-src\ProjectFuse.exe "msi\payload\ProjectFuse.exe" >nul
 if not exist msi\bin mkdir msi\bin
 copy /y bin-src\hosts-helper.exe "msi\bin\hosts-helper.exe" >nul
 
+REM one-click wrappers: server mode / client mode
+if exist bin-src\FuseServer.exe copy /y bin-src\FuseServer.exe "msi\payload\FuseServer.exe" >nul
+if exist bin-src\FuseClient.exe copy /y bin-src\FuseClient.exe "msi\payload\FuseClient.exe" >nul
+
 if not exist "msi\payload\launcher\src\assets\dlls\cobalt.dll" (
     if not exist "msi\payload\launcher\src\assets\dlls\cobalt.dll.b64" (
         echo Bypass dll missing: expected cobalt.dll or cobalt.dll.b64 in the launcher assets.

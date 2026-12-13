@@ -26,6 +26,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFG_PATH = os.path.join(HERE, "config.json")
 LOG_PATH = os.path.join(HERE, "logs", "injector.log")
 
+# 19.10 will not finish the EAC handshake without this token, and the old
+# launcher writes a config.json without it. Add it here rather than fail.
+CALDERA_ARG = "-caldera=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50X2lkIjoiYmU5ZGE1YzJmYmVhNDQwN2IyZjQwZWJhYWQ4NTlhZDQiLCJnZW5lcmF0ZWQiOjE2Mzg3MTcyNzgsImNhbGRlcmFHdWlkIjoiMzgxMGI4NjMtMmE2NS00NDU3LTliNTgtNGRhYjNiNDgyYTg2IiwiYWNQcm92aWRlciI6IkVhc3lBbnRpQ2hlYXQiLCJub3RlcyI6IiIsImZhbGxiYWNrIjpmYWxzZX0.VAWQB67RTxhiWOxx7DBjnzDnXyyEnX7OljJm-j2d88G_WgwQ9wrE6lwMEHZHjBd1ISJdUO1UVUqkfLdU5nofBQ"
+
+
 def abs_path(value):
     """Relative paths in config.json resolve against the injector folder, so a
     server folder can be moved to another machine without editing every path."""
@@ -376,10 +381,17 @@ def check_args():
             missing.append(spec["role"])
 
     if missing:
-        log("WARNING: config.json is missing -caldera for: {}".format(", ".join(missing)))
-        log("WARNING: the client will fail with 'Fortnite was not started correctly'")
-        log("WARNING: press Play in the launcher again to regenerate the config")
-        return False
+        log("config.json has no -caldera for: {} - adding it".format(", ".join(missing)))
+        for spec in cfg["processes"]:
+            args = spec.get("args") or []
+            if not any(str(a).startswith("-caldera=") for a in args):
+                args.append(CALDERA_ARG)
+                spec["args"] = args
+        try:
+            with open(CFG_PATH, "w", encoding="utf-8") as f:
+                json.dump(cfg, f, indent=4)
+        except OSError as exc:
+            log("could not rewrite config.json ({}) - using it in memory".format(exc))
 
     return True
 

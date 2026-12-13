@@ -34,6 +34,9 @@ copy /y custom_injector.py out\release\custom_injector.py >nul
 copy /y installer\files\README.txt out\release\README.txt >nul
 copy /y docs\DISCORD.md out\release\DISCORD-SETUP.txt >nul
 
+copy /y installer\bin-src\FuseServer.exe out\release\FuseServer.exe >nul 2>nul
+copy /y installer\bin-src\FuseClient.exe out\release\FuseClient.exe >nul 2>nul
+
 copy /y installer\bin-src\ProjectFuse.exe out\release\ProjectFuse.exe >nul 2>nul
 if not exist out\release\ProjectFuse.exe (
     "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ ^

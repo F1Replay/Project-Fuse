@@ -267,7 +267,7 @@ ipcMain.handle('build:inspect', () => {
 
 ipcMain.handle('build:install', () => {
     const store = config.load();
-    const result = installer.installBuild(store.gameDir || '');
+    const result = installer.installBuild(store.gameDir || '', app.getPath('userData'));
 
     if (result.ok) {
         config.patch({

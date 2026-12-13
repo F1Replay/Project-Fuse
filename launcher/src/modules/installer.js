@@ -3,12 +3,101 @@
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
+const os = require('os');
 
 const AUTH_ENV = 'ProjectFuse';
 
 function assetsDir() {
     return path.join(__dirname, '..', 'assets');
 }
+
+// Program Files is read-only for a normal user, but the backend writes the daily
+// shop and every profile change. Mirror it into the user's app data so those
+// writes succeed and survive an upgrade.
+function isWritableDir(dir) {
+    try {
+        fs.mkdirSync(dir, { recursive: true });
+
+        const probe = path.join(dir, '.fuse-write-test');
+
+        fs.writeFileSync(probe, '1');
+        fs.unlinkSync(probe);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function copyTree(source, target, { skip = () => false, keepExisting = false } = {}) {
+    let copied = 0;
+    const stack = [[source, target]];
+
+    while (stack.length) {
+        const [from, to] = stack.pop();
+
+        fs.mkdirSync(to, { recursive: true });
+
+        for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+            const src = path.join(from, entry.name);
+            const dst = path.join(to, entry.name);
+            const rel = path.relative(source, src).split(path.sep).join('/');
+
+            if (skip(rel, entry)) continue;
+
+            if (entry.isDirectory()) {
+                stack.push([src, dst]);
+                continue;
+            }
+
+            if (keepExisting && fs.existsSync(dst)) continue;
+            if (fs.existsSync(dst) && fs.statSync(dst).size === fs.statSync(src).size) continue;
+
+            fs.copyFileSync(src, dst);
+            copied++;
+        }
+    }
+
+    return copied;
+}
+
+// Writable copy of the lawin backend. profiles/ and Config/ hold user state and
+// are never overwritten once the mirror exists.
+function backendDataDir(dataDir) {
+    return path.join(dataDir || path.join(process.env.APPDATA || os.homedir(), 'project-fuse-launcher'), 'backend', 'lawinserver');
+}
+
+function resolveBackendCwd(dataDir) {
+    const source = path.resolve(__dirname, '..', '..', '..', 'backend', 'lawinserver');
+
+    if (isWritableDir(source)) return source;
+
+    const target = backendDataDir(dataDir);
+
+    try {
+        copyTree(source, target, {
+            skip: (rel, entry) =>
+                rel === 'profiles' ||
+                rel === 'Config' ||
+                rel === 'logs' ||
+                rel === '.git' ||
+                rel.startsWith('profiles-backup') ||
+                entry.name.endsWith('.bak'),
+        });
+
+        // ship the default Config/shop data only if the user has none yet
+        copyTree(path.join(source, 'Config'), path.join(target, 'Config'), { keepExisting: true });
+
+        // first run: seed accounts from the install copy
+        if (!fs.existsSync(path.join(target, 'profiles', 'athena.json'))) {
+            copyTree(path.join(source, 'profiles'), path.join(target, 'profiles'));
+        }
+
+        return target;
+    } catch {
+        return source;
+    }
+}
+
 
 function bundledDlls() {
     const dir = path.join(assetsDir(), 'dlls');
@@ -125,7 +214,7 @@ function calderaArg() {
     return `-caldera=${CALDERA_TOKEN}`;
 }
 
-function buildRuntimeConfig(gameDir, dllTargets) {
+function buildRuntimeConfig(gameDir, dllTargets, backendCwd) {
     return {
         fortnite_exe: path.join(gameDir, 'FortniteGame', 'Binaries', 'Win64', 'FortniteClient-Win64-Shipping.exe'),
         http_port: 3551,
@@ -140,7 +229,7 @@ function buildRuntimeConfig(gameDir, dllTargets) {
         backend: {
             auto_start: true,
             cmd: 'node index.js',
-            cwd: path.resolve(__dirname, '..', '..', '..', 'backend', 'lawinserver'),
+            cwd: backendCwd,
             port: 3551,
         },
         processes: [
@@ -200,7 +289,7 @@ function buildRuntimeConfig(gameDir, dllTargets) {
  * Copies the Project Fuse runtime (DLLs, injector, configs) into the user's
  * build folder. Nothing game-related is shipped - only our files.
  */
-function installBuild(gameDir) {
+function installBuild(gameDir, dataDir) {
     const inspection = inspectBuild(gameDir);
 
     if (!inspection.ok) return { ok: false, reason: inspection.reason };
@@ -211,9 +300,13 @@ function installBuild(gameDir) {
 
     fs.mkdirSync(fuseDir, { recursive: true });
 
+    // lawin writes the daily shop and the profiles; Program Files is read-only
+    // for a normal user, so it runs from a mirror in %APPDATA% instead.
+    const backendCwd = resolveBackendCwd(dataDir);
+
     // The backend reads Cosmetics.txt out of the build to roll the daily shop.
     try {
-        const backendConfig = path.resolve(__dirname, '..', '..', '..', 'backend', 'lawinserver', 'Config');
+        const backendConfig = path.join(backendCwd, 'Config');
 
         fs.mkdirSync(backendConfig, { recursive: true });
         fs.writeFileSync(
@@ -301,8 +394,17 @@ function installBuild(gameDir) {
         steps.push({ step: 'custom_injector.py', result: copyIfNewer(injectorSource, injectorTarget) });
     }
 
+    // 2b. one-click wrappers (server / client mode)
+    for (const exe of ['FuseServer.exe', 'FuseClient.exe']) {
+        const source = path.resolve(__dirname, '..', '..', '..', exe);
+
+        if (fs.existsSync(source)) {
+            steps.push({ step: exe, result: copyIfNewer(source, path.join(fuseDir, exe)) });
+        }
+    }
+
     // 3. runtime config
-    const runtimeConfig = buildRuntimeConfig(root, dllTargets);
+    const runtimeConfig = buildRuntimeConfig(root, dllTargets, backendCwd);
     const configJson = JSON.stringify(runtimeConfig, null, 4);
 
     // custom_injector.py reads config.json from its own folder
@@ -334,4 +436,12 @@ function countInstalledFiles(gameDir) {
     }
 }
 
-module.exports = { inspectBuild, installBuild, countInstalledFiles, bundledDlls, assetsDir, AUTH_ENV };
+module.exports = {
+    inspectBuild,
+    installBuild,
+    countInstalledFiles,
+    bundledDlls,
+    assetsDir,
+    resolveBackendCwd,
+    AUTH_ENV,
+};
